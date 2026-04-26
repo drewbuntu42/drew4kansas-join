@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stay Informed — Drew Cranmer for Congress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-pale: #F5E8C0;
+    --gold-dark: #8B6914;
+    --black: #0A0A0A;
+    --black-soft: #111111;
+    --black-mid: #1C1C1C;
+    --black-card: #141414;
+    --off-white: #F2EDE3;
+    --text-muted: #888880;
+    --text-secondary: #BBBB9F;
+    --border: rgba(201,168,76,0.2);
+    --border-strong: rgba(201,168,76,0.45);
+    --error: #e05555;
+    --success: #6ab87a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* noise texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px;
+  }
+
+  /* nav */
+  nav {
+    position: relative;
+    z-index: 10;
+    background: rgba(10,10,10,0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 0;
+  }
+  .nav-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-back {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--gold); }
+  .nav-back::before { content: '←'; font-family: inherit; }
+
+  /* main */
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* decorative bg line */
+  main::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.06) 30%, rgba(201,168,76,0.06) 70%, transparent);
+    pointer-events: none;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--black-card);
+    border: 1px solid var(--border);
+    padding: 3rem 3rem 2.5rem;
+    position: relative;
+  }
+
+  /* corner accents */
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .card::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+  }
+  .card::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: var(--off-white);
+    margin-bottom: 0.6rem;
+  }
+  h1 span { color: var(--gold); }
+
+  .subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    margin-bottom: 2.25rem;
+    line-height: 1.65;
+  }
+
+  /* form */
+  .form-row {
+    margin-bottom: 1.25rem;
+  }
+
+  label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+  }
+
+  input[type="text"],
+  input[type="email"] {
+    width: 100%;
+    background: var(--black-mid);
+    border: 1px solid var(--border);
+    color: var(--off-white);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    padding: 0.7rem 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus {
+    border-color: var(--gold);
+  }
+  input::placeholder { color: var(--text-muted); }
+
+  /* interests */
+  .interests-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .interests-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    cursor: pointer;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border);
+    background: var(--black-mid);
+    transition: border-color 0.15s, background 0.15s;
+    user-select: none;
+  }
+  .check-item:hover {
+    border-color: var(--border-strong);
+    background: rgba(201,168,76,0.04);
+  }
+  .check-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    flex-shrink: 0;
+    margin-top: 3px;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .check-item input[type="checkbox"]:checked {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .check-item input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 1px;
+    width: 5px;
+    height: 8px;
+    border: 1.5px solid var(--black);
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+  }
+  .check-item.checked {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.06);
+  }
+  .check-label {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .check-item.checked .check-label { color: var(--off-white); }
+
+  /* volunteer row */
+  .volunteer-row {
+    margin-bottom: 1.75rem;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid var(--border);
+    background: var(--black-mid);
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .volunteer-row:hover { border-color: var(--border-strong); }
+  .volunteer-row.checked {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(201,168,76,0.07);
+  }
+  .volunteer-row input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .volunteer-row input[type="checkbox"]:checked {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .volunteer-row input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 0px;
+    width: 7px;
+    height: 10px;
+    border: 2px solid var(--black);
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+  }
+  .volunteer-text strong {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin-bottom: 0.1rem;
+  }
+  .volunteer-text span {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--text-muted);
+  }
+
+  /* submit */
+  .btn-submit {
+    width: 100%;
+    padding: 0.95rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .btn-submit:hover:not(:disabled) {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+  .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* spinner */
+  .spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(10,10,10,0.3);
+    border-top-color: var(--black);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: none;
+  }
+  .btn-submit.loading .spinner { display: block; }
+  .btn-submit.loading .btn-text { opacity: 0.7; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* feedback messages */
+  .msg {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: none;
+  }
+  .msg.visible { display: block; }
+  .msg.success {
+    border-left: 3px solid var(--success);
+    background: rgba(106,184,122,0.08);
+    color: var(--success);
+  }
+  .msg.error {
+    border-left: 3px solid var(--error);
+    background: rgba(224,85,85,0.08);
+    color: var(--error);
+  }
+
+  /* success state */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 1.5rem 0 0.5rem;
+  }
+  .success-state.visible { display: block; }
+  .success-icon {
+    width: 52px;
+    height: 52px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+  .success-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 2.5; }
+  .success-state h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.06em;
+    color: var(--off-white);
+    margin-bottom: 0.6rem;
+  }
+  .success-state p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  /* footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 0;
+    text-align: center;
+  }
+  .footer-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card { animation: fadeUp 0.5s ease both; }
+
+  /* responsive */
+  @media (max-width: 560px) {
+    .card { padding: 2rem 1.5rem 2rem; }
+    .interests-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://drew4kansas.com" class="nav-name">Drew Cranmer for Congress</a>
+    <a href="https://drew4kansas.com" class="nav-back">Back to site</a>
+  </div>
+</nav>
+
+<main>
+  <div class="card" id="form-card">
+
+    <div id="form-view">
+      <p class="eyebrow">Kansas 4th District</p>
+      <h1>Stay <span>Informed.</span></h1>
+      <p class="subtitle">Get updates from the campaign — no spam, no party-line talking points. Just straight talk about what's happening and what's at stake.</p>
+
+      <form id="signup-form" novalidate>
+
+        <div class="form-row">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="First and last name" autocomplete="name">
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email Address <span style="color:var(--gold)">*</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <span class="interests-label">What issues matter most to you? <span style="color:var(--text-muted);font-style:italic">(optional)</span></span>
+        <div class="interests-grid">
+          <label class="check-item" id="ci-privacy">
+            <input type="checkbox" name="interests" value="privacy_surveillance">
+            <span class="check-label">Privacy &amp; Surveillance</span>
+          </label>
+          <label class="check-item" id="ci-foreign">
+            <input type="checkbox" name="interests" value="foreign_policy">
+            <span class="check-label">Foreign Policy &amp; War Powers</span>
+          </label>
+          <label class="check-item" id="ci-money">
+            <input type="checkbox" name="interests" value="sound_money">
+            <span class="check-label">Sound Money &amp; Fiscal Accountability</span>
+          </label>
+          <label class="check-item" id="ci-decentral">
+            <input type="checkbox" name="interests" value="decentralization">
+            <span class="check-label">Decentralization &amp; States' Rights</span>
+          </label>
+          <label class="check-item" id="ci-judicial" style="grid-column: span 2;">
+            <input type="checkbox" name="interests" value="judicial_reform">
+            <span class="check-label">Judicial Reform &amp; Sanctity of Human Life</span>
+          </label>
+        </div>
+
+        <label class="volunteer-row" id="volunteer-row" for="volunteer">
+          <input type="checkbox" id="volunteer" name="volunteer">
+          <div class="volunteer-text">
+            <strong>I want to volunteer</strong>
+            <span>Help knock doors, make calls, or staff events in the 4th District</span>
+          </div>
+        </label>
+
+        <button type="submit" class="btn-submit" id="submit-btn">
+          <div class="spinner"></div>
+          <span class="btn-text">Join the Campaign</span>
+        </button>
+
+        <div class="msg" id="msg-error"></div>
+      </form>
+    </div>
+
+    <div class="success-state" id="success-view">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>You're In.</h2>
+      <p>Check your inbox for a confirmation email. Once confirmed, you'll hear from us when it matters — and only then.</p>
+      <p style="margin-top:1rem; font-size:0.88rem; color: var(--text-muted);">Principle Over Party. Always.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p class="footer-meta">Paid for by Drew Cranmer for Congress &bull; Libertarian Party &bull; Kansas 4th Congressional District</p>
+</footer>
+
+<script>
+  // ── checkbox visual state ─────────────────────────────────────────────────
+  document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.closest('.check-item').classList.toggle('checked', cb.checked);
+    });
+  });
+
+  const volunteerCb = document.getElementById('volunteer');
+  const volunteerRow = document.getElementById('volunteer-row');
+  volunteerCb.addEventListener('change', () => {
+    volunteerRow.classList.toggle('checked', volunteerCb.checked);
+  });
+
+  // ── form submit ───────────────────────────────────────────────────────────
+  // IMPORTANT: Replace this URL with your deployed Cloudflare Worker URL
+  const WORKER_URL = 'https://drew4kansas-signup.andrew-cranmer.workers.dev/subscribe';
+
+  const form = document.getElementById('signup-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const msgError = document.getElementById('msg-error');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+    if (!email) {
+      showError('An email address is required.');
+      return;
+    }
+
+    const interests = Array.from(
+      document.querySelectorAll('input[name="interests"]:checked')
+    ).map(el => el.value);
+
+    const payload = {
+      name: document.getElementById('name').value.trim(),
+      email,
+      interests,
+      volunteer: volunteerCb.checked,
+    };
+
+    setLoading(true);
+    hideError();
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.ok) {
+        showSuccess();
+      } else {
+        showError(data.error || 'Something went wrong. Please try again.');
+      }
+    } catch (err) {
+      showError('Could not connect. Please check your connection and try again.');
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  function setLoading(on) {
+    submitBtn.disabled = on;
+    submitBtn.classList.toggle('loading', on);
+  }
+
+  function showError(msg) {
+    msgError.textContent = msg;
+    msgError.className = 'msg error visible';
+  }
+
+  function hideError() {
+    msgError.className = 'msg';
+  }
+
+  function showSuccess() {
+    document.getElementById('form-view').style.display = 'none';
+    document.getElementById('success-view').classList.add('visible');
+  }
+</script>
+
+</body>
+</html>
